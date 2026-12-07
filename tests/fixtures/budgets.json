@@ -1,0 +1,4 @@
+[
+  { "id": "file-main", "cloudFileId": "cloud-main", "groupId": "budget-main", "name": "ميزانيتي", "state": "synced", "encrypted": false, "access": "public", "sharedByMe": false, "sharing": null, "ownerName": null },
+  { "id": "file-family", "cloudFileId": "cloud-family", "groupId": "budget-family", "name": "Family", "state": "remote", "encrypted": true, "access": "shared", "sharedByMe": false, "sharing": null, "ownerName": "Sara" }
+]

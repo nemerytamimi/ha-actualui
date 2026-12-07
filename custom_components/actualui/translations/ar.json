@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "تسجيل الدخول إلى ActualUI",
+        "description": "استخدم اسم المستخدم وكلمة المرور نفسيهما اللذين تدخل بهما إلى تطبيق ActualUI. الحسابات التي تدخل بمفتاح مرور أو SSO فقط تحتاج إلى كلمة مرور أولاً (حسابي ← الأمان).",
+        "data": {
+          "url": "عنوان ActualUI",
+          "username": "اسم المستخدم",
+          "password": "كلمة المرور",
+          "verify_ssl": "التحقق من شهادة SSL"
+        },
+        "data_description": {
+          "url": "العنوان الذي تفتح عليه تطبيق ActualUI، مع http أو https والمنفذ إن وُجد (يعمل ActualUI على المنفذ 3000 افتراضياً)."
+        }
+      },
+      "budget": {
+        "title": "اختر الميزانية",
+        "description": "يقرأ Home Assistant ميزانية واحدة. يُبقي ActualUI ميزانية واحدة مفتوحة لكل مستخدم، فإذا اخترت ميزانية غير المفتوحة الآن سينتقل التطبيق إليها أيضاً.{error}",
+        "data": {
+          "budget_id": "الميزانية",
+          "budget_password": "كلمة مرور تشفير الميزانية"
+        },
+        "data_description": {
+          "budget_password": "فقط لميزانية مشفرة تشفيراً كاملاً وغير مفتوحة الآن في ActualUI."
+        }
+      },
+      "reauth_confirm": {
+        "title": "سجّل الدخول إلى ActualUI مرة أخرى",
+        "description": "لم يعد ActualUI على {url} يقبل كلمة المرور المحفوظة. أدخلها مرة أخرى.",
+        "data": {
+          "username": "اسم المستخدم",
+          "password": "كلمة المرور"
+        }
+      },
+      "reconfigure": {
+        "title": "تعديل الاتصال بـ ActualUI",
+        "description": "عدّل العنوان أو كلمة المرور، ثم اختر الميزانية من جديد. اترك كلمة المرور فارغة للإبقاء على المحفوظة.",
+        "data": {
+          "url": "عنوان ActualUI",
+          "username": "اسم المستخدم",
+          "password": "كلمة المرور",
+          "verify_ssl": "التحقق من شهادة SSL"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "أدخل عنوان ActualUI كاملاً، يبدأ بـ http أو https.",
+      "cannot_connect": "تعذّر الوصول إلى ActualUI على هذا العنوان.",
+      "not_actualui": "هذا العنوان لا يستجيب مثل ActualUI. تحقق من العنوان والمنفذ.",
+      "invalid_auth": "اسم المستخدم أو كلمة المرور غير صحيحة.",
+      "account_disabled": "هذا الحساب معطّل في ActualUI.",
+      "too_many_attempts": "محاولات دخول فاشلة كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى.",
+      "not_connected": "هذا المستخدم غير متصل بخادم Actual بعد. أكمل الإعداد في تطبيق ActualUI أولاً.",
+      "no_budgets": "لا توجد ميزانية متاحة لهذا المستخدم بعد. أنشئ ميزانية أو اخترها في تطبيق ActualUI أولاً.",
+      "budget_not_found": "لم تعد هذه الميزانية في القائمة.",
+      "cannot_open_budget": "تعذّر على ActualUI فتح هذه الميزانية.",
+      "unknown": "خطأ غير متوقع. راجع سجل Home Assistant."
+    },
+    "abort": {
+      "already_configured": "هذا المستخدم مُعدّ مسبقاً في Home Assistant. استخدم «إعادة التهيئة» عليه لاختيار ميزانية أخرى.",
+      "reauth_successful": "تم تسجيل الدخول مرة أخرى.",
+      "reconfigure_successful": "تم التحديث.",
+      "wrong_account": "بيانات الدخول هذه لمستخدم آخر في ActualUI. أضفه كإدخال جديد بدلاً من ذلك."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "خيارات ActualUI",
+        "data": {
+          "scan_interval": "التحديث كل",
+          "trend_months": "عدد أشهر الاتجاه",
+          "reopen_budget": "إعادة فتح هذه الميزانية إذا كانت ميزانية أخرى مفتوحة"
+        },
+        "data_description": {
+          "trend_months": "عدد الأشهر التي يُحسب منها متوسط مصاريف المعيشة.",
+          "reopen_budget": "يُبقي ActualUI ميزانية واحدة مفتوحة لكل مستخدم. إذا انتقلت إلى ميزانية أخرى في التطبيق فلن يستطيع Home Assistant قراءة هذه الميزانية. فعّل هذا الخيار ليعود إليها تلقائياً (وسينتقل التطبيق أيضاً). اتركه معطلاً إذا كنت تتنقل بين الميزانيات في التطبيق، واستخدم مستخدماً منفصلاً لـ Home Assistant."
+        }
+      }
+    }
+  },
+  "issues": {
+    "budget_not_open": {
+      "title": "ميزانية أخرى مفتوحة في ActualUI",
+      "description": "يقرأ Home Assistant الميزانية «{budget}»، لكن ActualUI يفتح الآن «{open_budget}» لهذا المستخدم، لذلك كيانات {entry_title} غير متاحة.\n\nللإصلاح اختر واحداً مما يلي:\n- عُد إلى «{budget}» في تطبيق ActualUI.\n- فعّل «إعادة فتح هذه الميزانية إذا كانت ميزانية أخرى مفتوحة» من خيارات التكامل.\n- خصص لـ Home Assistant مستخدماً خاصاً في ActualUI يرى هذه الميزانية، حتى لا يتنافس التطبيق و Home Assistant على الميزانية المفتوحة."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "salary_received": { "name": "نزل الراتب" },
+      "salary_late": { "name": "الراتب متأخر" },
+      "overdue_payments": { "name": "دفعات متأخرة" },
+      "over_budget": { "name": "تجاوز الميزانية" },
+      "needs_attention": { "name": "يحتاج انتباهك" }
+    },
+    "button": {
+      "sync": { "name": "مزامنة مع Actual" }
+    },
+    "sensor": {
+      "net_worth": { "name": "صافي الثروة" },
+      "assets": { "name": "الأصول" },
+      "liabilities": { "name": "الالتزامات" },
+      "savings": { "name": "المدخرات" },
+      "savings_estimated": { "name": "المدخرات (التقديرية)" },
+      "cash": { "name": "النقد والحسابات" },
+      "investments": { "name": "الاستثمارات" },
+      "goals_total": { "name": "أهداف التحويش" },
+      "owed_to_me": { "name": "ديون لي" },
+      "i_owe": { "name": "ديون علي" },
+      "rosca_position": { "name": "رصيد الجمعيات" },
+      "rosca_payouts_to_come": { "name": "جمعيات لم أستلمها بعد" },
+      "rosca_installments_left": { "name": "أقساط جمعيات متبقية" },
+      "unpaid_monthly_payments": { "name": "دفعات شهرية غير مدفوعة" },
+      "negative_accounts": { "name": "حسابات بالسالب" },
+      "income": { "name": "دخل الشهر" },
+      "living_costs": { "name": "مصاريف المعيشة" },
+      "obligations_and_saving": { "name": "التزامات وادخار" },
+      "net_this_month": { "name": "صافي الشهر" },
+      "salary_left": { "name": "المتبقي من الراتب" },
+      "still_due_this_month": { "name": "مستحقات متبقية هذا الشهر" },
+      "expected_income": { "name": "الدخل المتوقع" },
+      "rosca_installments_this_month": { "name": "أقساط الجمعيات هذا الشهر" },
+      "average_living_costs": { "name": "متوسط مصاريف المعيشة" },
+      "to_budget": { "name": "غير موزّع في الميزانية" },
+      "budgeted": { "name": "المخصص هذا الشهر" },
+      "budget_spent": { "name": "المصروف من الميزانية" },
+      "budget_remaining": { "name": "المتبقي من الميزانية" },
+      "overspent_categories": { "name": "فئات متجاوزة" },
+      "salary": {
+        "name": "الراتب",
+        "state": {
+          "received": "نزل",
+          "late": "متأخر",
+          "pending": "لم ينزل بعد",
+          "not_configured": "غير محدد"
+        }
+      },
+      "payments_due": { "name": "مستحقات هذا الشهر" },
+      "next_payment": { "name": "أقرب استحقاق" },
+      "alerts": { "name": "تنبيهات" },
+      "top_spending_category": { "name": "أعلى فئة صرف" },
+      "usd_rate": { "name": "سعر صرف الدولار" },
+      "last_sync": { "name": "آخر مزامنة" },
+      "account": { "name": "{name}" },
+      "goal": { "name": "هدف {name}" },
+      "debt": { "name": "دين {name}" },
+      "budget_category": { "name": "المتبقي من {name}" }
+    }
+  }
+}

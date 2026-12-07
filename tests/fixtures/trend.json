@@ -1,0 +1,11 @@
+{
+  "baseCurrency": "ILS",
+  "months": [
+    { "month": "2026-07", "income": 12000, "living": 3800, "obligations": 1500, "net": 6700 },
+    { "month": "2026-08", "income": 12000, "living": 4100, "obligations": 1500, "net": 6400 },
+    { "month": "2026-09", "income": 12500, "living": 3600, "obligations": 1800, "net": 7100 },
+    { "month": "2026-10", "income": 12000, "living": 3900, "obligations": 1800, "net": 6300 },
+    { "month": "2026-11", "income": 12000, "living": 3500, "obligations": 1800, "net": 6700 },
+    { "month": "2026-12", "income": 12000, "living": 4200.75, "obligations": 1800, "net": 5999.25 }
+  ]
+}

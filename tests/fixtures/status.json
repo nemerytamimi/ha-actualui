@@ -1,0 +1,18 @@
+{
+  "connection": {
+    "configured": true,
+    "state": "ready",
+    "error": null,
+    "serverURL": "https://localhost:5006",
+    "serverVersion": "25.11.0",
+    "budgetSyncId": "budget-main",
+    "budgetName": "ميزانيتي",
+    "lastSyncAt": "2026-12-07T08:30:00.000Z",
+    "baseCurrency": "ILS"
+  },
+  "aiReady": true,
+  "mode": "local",
+  "localAvailable": true,
+  "localServerURL": "https://localhost:5006",
+  "budget": { "id": "budget-main", "access": "public", "shared": true, "sharing": null, "ownerName": null }
+}

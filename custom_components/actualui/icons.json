@@ -1,0 +1,62 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "salary_received": { "default": "mdi:cash-clock", "state": { "on": "mdi:cash-check" } },
+      "salary_late": { "default": "mdi:cash-clock" },
+      "overdue_payments": { "default": "mdi:calendar-alert" },
+      "over_budget": { "default": "mdi:wallet-outline" },
+      "needs_attention": { "default": "mdi:bell-alert" }
+    },
+    "button": {
+      "sync": { "default": "mdi:cloud-sync" }
+    },
+    "sensor": {
+      "net_worth": { "default": "mdi:scale-balance" },
+      "assets": { "default": "mdi:bank-plus" },
+      "liabilities": { "default": "mdi:bank-minus" },
+      "savings": { "default": "mdi:piggy-bank" },
+      "savings_estimated": { "default": "mdi:piggy-bank-outline" },
+      "cash": { "default": "mdi:wallet" },
+      "investments": { "default": "mdi:chart-line" },
+      "goals_total": { "default": "mdi:target" },
+      "owed_to_me": { "default": "mdi:hand-coin" },
+      "i_owe": { "default": "mdi:hand-coin-outline" },
+      "rosca_position": { "default": "mdi:account-group" },
+      "rosca_payouts_to_come": { "default": "mdi:account-group" },
+      "rosca_installments_left": { "default": "mdi:account-group-outline" },
+      "unpaid_monthly_payments": { "default": "mdi:calendar-clock" },
+      "negative_accounts": { "default": "mdi:alert-circle-outline" },
+      "income": { "default": "mdi:arrow-bottom-left" },
+      "living_costs": { "default": "mdi:cart" },
+      "obligations_and_saving": { "default": "mdi:calendar-check" },
+      "net_this_month": { "default": "mdi:plus-minus-variant" },
+      "salary_left": { "default": "mdi:cash-fast" },
+      "still_due_this_month": { "default": "mdi:calendar-clock" },
+      "expected_income": { "default": "mdi:cash-plus" },
+      "rosca_installments_this_month": { "default": "mdi:account-cash" },
+      "average_living_costs": { "default": "mdi:chart-bar" },
+      "to_budget": { "default": "mdi:tray-full" },
+      "budgeted": { "default": "mdi:wallet-plus" },
+      "budget_spent": { "default": "mdi:cash-minus" },
+      "budget_remaining": { "default": "mdi:wallet-outline" },
+      "overspent_categories": { "default": "mdi:alert" },
+      "salary": {
+        "default": "mdi:cash-clock",
+        "state": {
+          "received": "mdi:cash-check",
+          "late": "mdi:cash-remove",
+          "not_configured": "mdi:cash-off"
+        }
+      },
+      "payments_due": { "default": "mdi:calendar-month" },
+      "next_payment": { "default": "mdi:calendar-arrow-right" },
+      "alerts": { "default": "mdi:bell-outline" },
+      "top_spending_category": { "default": "mdi:chart-pie" },
+      "usd_rate": { "default": "mdi:currency-usd" },
+      "last_sync": { "default": "mdi:cloud-check" },
+      "goal": { "default": "mdi:target" },
+      "debt": { "default": "mdi:account-cash" },
+      "budget_category": { "default": "mdi:tag-outline" }
+    }
+  }
+}

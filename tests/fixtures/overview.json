@@ -1,0 +1,108 @@
+{
+  "month": "2026-12",
+  "today": "2026-12-07",
+  "baseCurrency": "ILS",
+  "rates": {
+    "base": "ILS",
+    "perUsd": { "USD": 1, "ILS": 3.65, "JOD": 0.709 },
+    "source": "exchangerate.host",
+    "updatedAt": "2026-12-07T06:00:00.000Z",
+    "overridden": [],
+    "lastExchangeRate": { "from": "USD", "to": "ILS", "rate": 3.62, "date": "2026-11-30" }
+  },
+  "netWorth": 48250.5,
+  "assets": 61000.5,
+  "liabilities": 12750,
+  "income": 12000,
+  "livingSpending": 4200.75,
+  "obligationsSpending": 1800,
+  "net": 5999.25,
+  "prevLivingSpending": 3500,
+  "savingsTotal": 20000,
+  "goalsTotal": 8000,
+  "savingsActual": 28000,
+  "savingsEstimated": 34000,
+  "investmentsTotal": 15000.5,
+  "balanceSheet": {
+    "assets": { "cash": 9000, "savings": 20000, "goals": 8000, "investments": 15000.5, "receivables": 3000, "roscaReceivable": 6000, "total": 61000.5 },
+    "liabilities": { "debts": 2500, "roscaRemaining": 9000, "unpaidFixed": 1250, "negativeAccounts": 0, "total": 12750 },
+    "netWorth": 48250.5
+  },
+  "debtsOwedToMe": 3000,
+  "debtsIOwe": 2500,
+  "roscaPosition": -3000,
+  "monthlyRoscaInstallments": 1000,
+  "expectedIncome": 12000,
+  "remainingAfterObligations": 3749.25,
+  "salary": {
+    "month": "2026-12",
+    "configured": true,
+    "expectedAmount": 12000,
+    "expectedCurrency": "ILS",
+    "expectedDay": 1,
+    "expectedDate": "2026-12-01",
+    "received": true,
+    "amount": 12000,
+    "currency": "ILS",
+    "amountBase": 12000,
+    "date": "2026-11-30",
+    "accountId": "acc-bank",
+    "accountName": "البنك",
+    "txId": "tx-salary",
+    "daysEarly": 1,
+    "late": false,
+    "defaultAccountId": "acc-bank"
+  },
+  "salaryPlan": {
+    "salary": 12000,
+    "salaryReceived": true,
+    "living": 4200.75,
+    "otherObligations": 800,
+    "scheduledPaid": 1000,
+    "duesRemaining": 2250,
+    "remaining": 3749.25
+  },
+  "obligations": [
+    { "type": "fixed_payment", "refId": 1, "name": "إيجار", "amount": 1000, "currency": "ILS", "amountBase": 1000, "dueDate": "2026-12-01", "done": true, "overdue": false, "kind": "expense", "month": "2026-12" },
+    { "type": "fixed_payment", "refId": 2, "name": "إنترنت", "amount": 250, "currency": "ILS", "amountBase": 250, "dueDate": "2026-12-05", "done": false, "overdue": true, "kind": "expense", "month": "2026-12" },
+    { "type": "rosca_payment", "refId": 3, "name": "جمعية العائلة", "amount": 1000, "currency": "ILS", "amountBase": 1000, "dueDate": "2026-12-10", "done": false, "overdue": false },
+    { "type": "rosca_payout", "refId": 4, "name": "جمعية العمل", "amount": 6000, "currency": "ILS", "amountBase": 6000, "dueDate": "2026-12-15", "done": false, "overdue": false },
+    { "type": "debt_due", "refId": 5, "name": "أحمد", "amount": 1000, "currency": "ILS", "amountBase": 1000, "dueDate": "2026-12-20", "done": false, "overdue": false }
+  ],
+  "topCategories": [
+    { "categoryId": "cat-food", "name": "طعام", "amount": 2100.5, "system": null },
+    { "categoryId": "cat-fuel", "name": "وقود", "amount": 900, "system": null },
+    { "categoryId": "cat-misc", "name": "متفرقات", "amount": 0, "system": null }
+  ],
+  "budget": {
+    "toBudget": 500,
+    "overspent": [{ "categoryId": "cat-fuel", "name": "وقود", "balance": -100 }],
+    "budgeted": 3800,
+    "spent": 3000.5,
+    "remaining": 799.5,
+    "categories": [
+      { "categoryId": "cat-food", "name": "طعام", "budgeted": 3000, "spent": 2100.5, "remaining": 899.5 },
+      { "categoryId": "cat-fuel", "name": "وقود", "budgeted": 800, "spent": 900, "remaining": -100 }
+    ]
+  },
+  "goals": [
+    { "id": 1, "name": "سيارة", "accountId": "acc-goal-car", "currency": "ILS", "target": 40000, "balance": 8000, "pct": 20, "remaining": 32000, "targetDate": "2027-12-01", "monthsLeft": 12, "monthlyNeeded": 2666.67, "avgMonthly": 1000, "etaMonth": "2029-08", "icon": null, "color": null, "archived": false, "note": null },
+    { "id": 2, "name": "قديم", "accountId": "acc-goal-old", "currency": "ILS", "target": 100, "balance": 100, "pct": 100, "remaining": 0, "targetDate": null, "monthsLeft": null, "monthlyNeeded": null, "avgMonthly": 0, "etaMonth": null, "icon": null, "color": null, "archived": true, "note": null }
+  ],
+  "debts": [
+    { "id": 1, "person": "أحمد", "accountId": "acc-debt-ahmad", "currency": "ILS", "balance": -2500, "balanceBase": -2500, "direction": "i_owe", "amount": 2500, "dueDate": "2026-12-20", "overdue": false, "phone": "+970000000", "note": null, "lastActivity": "2026-11-01" },
+    { "id": 2, "person": "سامي", "accountId": "acc-debt-sami", "currency": "USD", "balance": 821.92, "balanceBase": 3000, "direction": "owed_to_me", "amount": 821.92, "dueDate": "2026-11-30", "overdue": true, "phone": null, "note": null, "lastActivity": "2026-10-15" }
+  ],
+  "accounts": [
+    { "id": "acc-bank", "name": "البنك", "offbudget": false, "closed": false, "currency": "ILS", "role": "spending", "balance": 9000, "balanceBase": 9000 },
+    { "id": "acc-usd", "name": "دولار", "offbudget": true, "closed": false, "currency": "USD", "role": "savings", "balance": 5479.45, "balanceBase": 20000 },
+    { "id": "acc-goal-car", "name": "هدف: سيارة", "offbudget": true, "closed": false, "currency": "ILS", "role": "goal", "balance": 8000, "balanceBase": 8000 }
+  ],
+  "alerts": [
+    { "code": "fixed_overdue", "severity": "warning", "params": { "name": "إنترنت", "amount": 250, "currency": "ILS", "date": "2026-12-05" } },
+    { "code": "debt_overdue", "severity": "warning", "params": { "person": "سامي", "amount": 821.92, "currency": "USD", "date": "2026-11-30", "direction": "owed_to_me" } },
+    { "code": "overspent", "severity": "warning", "params": { "name": "وقود", "amount": 100, "currency": "ILS" } },
+    { "code": "to_budget", "severity": "info", "params": { "amount": 500, "currency": "ILS" } }
+  ],
+  "budgetName": "ميزانيتي"
+}

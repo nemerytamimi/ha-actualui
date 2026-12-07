@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to ActualUI",
+        "description": "Use the same username and password you use in the ActualUI web app. Accounts that sign in only with a passkey or SSO need a password first (My account → Security).",
+        "data": {
+          "url": "ActualUI address",
+          "username": "Username",
+          "password": "Password",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "url": "The address you open the ActualUI web app at, with http or https and the port if it has one (ActualUI listens on port 3000 by default)."
+        }
+      },
+      "budget": {
+        "title": "Choose a budget",
+        "description": "Home Assistant reads one budget. ActualUI keeps one budget open per user, so if you pick a budget other than the one open now, the web app switches to it as well.{error}",
+        "data": {
+          "budget_id": "Budget",
+          "budget_password": "Budget encryption password"
+        },
+        "data_description": {
+          "budget_password": "Only for an end-to-end encrypted budget that is not open in ActualUI right now."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to ActualUI again",
+        "description": "ActualUI at {url} no longer accepts the saved password. Enter it again.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the ActualUI connection",
+        "description": "Change the address or the password, then pick the budget again. Leave the password empty to keep the saved one.",
+        "data": {
+          "url": "ActualUI address",
+          "username": "Username",
+          "password": "Password",
+          "verify_ssl": "Verify SSL certificate"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter the full address of ActualUI, starting with http or https.",
+      "cannot_connect": "Cannot reach ActualUI at this address.",
+      "not_actualui": "This address does not answer like ActualUI. Check the address and the port.",
+      "invalid_auth": "Wrong username or password.",
+      "account_disabled": "This ActualUI account is disabled.",
+      "too_many_attempts": "Too many failed sign-ins. Wait a few minutes and try again.",
+      "not_connected": "This ActualUI user is not connected to an Actual server yet. Finish setup in the ActualUI web app first.",
+      "no_budgets": "This ActualUI user cannot open any budget yet. Create or pick one in the ActualUI web app first.",
+      "budget_not_found": "That budget is no longer in the list.",
+      "cannot_open_budget": "ActualUI could not open this budget.",
+      "unknown": "Unexpected error. See the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This ActualUI user is already set up in Home Assistant. Use Reconfigure on it to pick a different budget.",
+      "reauth_successful": "Signed in again.",
+      "reconfigure_successful": "Updated.",
+      "wrong_account": "These credentials belong to a different ActualUI user. Add that user as a new integration entry instead."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ActualUI options",
+        "data": {
+          "scan_interval": "Update every",
+          "trend_months": "Months in the trend",
+          "reopen_budget": "Open this budget again when another one is open"
+        },
+        "data_description": {
+          "trend_months": "How many months the average living costs sensor looks back.",
+          "reopen_budget": "ActualUI keeps one budget open per user. When you switch to another budget in the web app, Home Assistant cannot read this one. Turn this on to switch back automatically (the web app then switches too). Leave it off if you switch budgets in the web app; use a separate ActualUI user for Home Assistant instead."
+        }
+      }
+    }
+  },
+  "issues": {
+    "budget_not_open": {
+      "title": "ActualUI has another budget open",
+      "description": "Home Assistant reads the budget “{budget}”, but ActualUI has “{open_budget}” open for this user right now, so the {entry_title} entities are unavailable.\n\nTo fix this, do one of these:\n- Switch back to “{budget}” in the ActualUI web app.\n- Turn on “Open this budget again when another one is open” in the integration options.\n- Give Home Assistant its own ActualUI user that can see this budget, so the web app and Home Assistant never compete for the open budget."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "salary_received": { "name": "Salary received" },
+      "salary_late": { "name": "Salary late" },
+      "overdue_payments": { "name": "Overdue payments" },
+      "over_budget": { "name": "Over budget" },
+      "needs_attention": { "name": "Needs attention" }
+    },
+    "button": {
+      "sync": { "name": "Sync with Actual" }
+    },
+    "sensor": {
+      "net_worth": { "name": "Net worth" },
+      "assets": { "name": "Assets" },
+      "liabilities": { "name": "Liabilities" },
+      "savings": { "name": "Savings" },
+      "savings_estimated": { "name": "Savings (estimated)" },
+      "cash": { "name": "Cash and accounts" },
+      "investments": { "name": "Investments" },
+      "goals_total": { "name": "Savings goals" },
+      "owed_to_me": { "name": "Owed to me" },
+      "i_owe": { "name": "I owe" },
+      "rosca_position": { "name": "Savings circles balance" },
+      "rosca_payouts_to_come": { "name": "Savings circle payouts to come" },
+      "rosca_installments_left": { "name": "Savings circle installments left" },
+      "unpaid_monthly_payments": { "name": "Unpaid monthly payments" },
+      "negative_accounts": { "name": "Negative accounts" },
+      "income": { "name": "Income this month" },
+      "living_costs": { "name": "Living costs this month" },
+      "obligations_and_saving": { "name": "Obligations and saving this month" },
+      "net_this_month": { "name": "Net this month" },
+      "salary_left": { "name": "Left from salary" },
+      "still_due_this_month": { "name": "Still due this month" },
+      "expected_income": { "name": "Expected income" },
+      "rosca_installments_this_month": { "name": "Savings circle installments this month" },
+      "average_living_costs": { "name": "Average living costs" },
+      "to_budget": { "name": "To budget" },
+      "budgeted": { "name": "Budgeted this month" },
+      "budget_spent": { "name": "Spent from budget" },
+      "budget_remaining": { "name": "Budget remaining" },
+      "overspent_categories": { "name": "Overspent categories" },
+      "salary": {
+        "name": "Salary",
+        "state": {
+          "received": "Received",
+          "late": "Late",
+          "pending": "Not yet",
+          "not_configured": "Not set up"
+        }
+      },
+      "payments_due": { "name": "Payments due" },
+      "next_payment": { "name": "Next payment due" },
+      "alerts": { "name": "Alerts" },
+      "top_spending_category": { "name": "Top spending category" },
+      "usd_rate": { "name": "USD exchange rate" },
+      "last_sync": { "name": "Last sync" },
+      "account": { "name": "{name}" },
+      "goal": { "name": "Goal {name}" },
+      "debt": { "name": "Debt {name}" },
+      "budget_category": { "name": "Budget left {name}" }
+    }
+  }
+}
