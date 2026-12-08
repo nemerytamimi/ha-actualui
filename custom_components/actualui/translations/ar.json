@@ -92,7 +92,9 @@
       "salary_late": { "name": "الراتب متأخر" },
       "overdue_payments": { "name": "دفعات متأخرة" },
       "over_budget": { "name": "تجاوز الميزانية" },
-      "needs_attention": { "name": "يحتاج انتباهك" }
+      "needs_attention": { "name": "يحتاج انتباهك" },
+      "cheque_due_soon": { "name": "شيك يستحق قريباً" },
+      "overdue_installments": { "name": "أقساط متأخرة" }
     },
     "button": {
       "sync": { "name": "مزامنة مع Actual" }
@@ -142,10 +144,17 @@
       "top_spending_category": { "name": "أعلى فئة صرف" },
       "usd_rate": { "name": "سعر صرف الدولار" },
       "last_sync": { "name": "آخر مزامنة" },
+      "installments_i_owe": { "name": "أقساط علي" },
+      "installments_owed_to_me": { "name": "أقساط لي" },
+      "next_installment": { "name": "أقرب قسط" },
+      "cheques_to_clear": { "name": "شيكات صادرة لم تُصرف" },
+      "cheques_to_collect": { "name": "شيكات واردة لم تُحصّل" },
+      "next_cheque": { "name": "أقرب شيك" },
       "account": { "name": "{name}" },
       "goal": { "name": "هدف {name}" },
       "debt": { "name": "دين {name}" },
-      "budget_category": { "name": "المتبقي من {name}" }
+      "budget_category": { "name": "المتبقي من {name}" },
+      "installment_plan": { "name": "أقساط {name}" }
     }
   }
 }

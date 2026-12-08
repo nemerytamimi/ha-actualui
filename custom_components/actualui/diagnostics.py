@@ -28,7 +28,13 @@ TO_REDACT = {
     "payeeName",
     "ownerName",
     "unique_id",
+    "party",
+    "endorsedTo",
+    "number",
+    "chequeNumber",
 }
+# installment plans are often named after the person or company
+CREDIT_REDACT = TO_REDACT | {"name", "planName"}
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: ActualUIConfigEntry) -> dict[str, Any]:
@@ -43,4 +49,6 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: ActualU
         "status": async_redact_data(data.status, TO_REDACT) if data else None,
         "overview": async_redact_data(data.overview, TO_REDACT) if data else None,
         "trend": data.trend if data else None,
+        "installment_plans": async_redact_data(data.credit.plans, CREDIT_REDACT) if data and data.credit else None,
+        "cheques": async_redact_data(data.credit.cheques, CREDIT_REDACT) if data and data.credit else None,
     }

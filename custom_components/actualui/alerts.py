@@ -26,6 +26,14 @@ TEMPLATES: dict[str, dict[str, str]] = {
         "rates_stale": "Exchange rates are stale — check Finance settings",
         "salary_late": "Salary for {month} not recorded yet (due {date})",
         "fixed_overdue": "Monthly payment “{name}” ({amount}) not confirmed yet — due {date}",
+        "cheque_due.issued": (
+            "Cheque{number} to {party} ({amount}) is due {date} — make sure the bank balance covers it"
+        ),
+        "cheque_due.received": "Cheque{number} from {party} ({amount}) is due {date} — deposit it",
+        "cheque_overdue.issued": "Cheque{number} to {party} ({amount}) was due {date} — did it clear? Update it",
+        "cheque_overdue.received": "Cheque{number} from {party} ({amount}) was due {date} and is not collected yet",
+        "installment_overdue.i_owe": "Overdue installment in “{name}” ({amount}, due {date})",
+        "installment_overdue.owed_to_me": "{person} is late on “{name}” ({amount}, due {date})",
     },
     "ar": {
         "overspent": "تجاوزت ميزانية «{name}» بمبلغ {amount}",
@@ -44,7 +52,22 @@ TEMPLATES: dict[str, dict[str, str]] = {
         "rates_stale": "سعر الصرف غير محدّث — تحقق من الإعدادات المالية",
         "salary_late": "راتب {month} لم يُسجل بعد (موعده {date})",
         "fixed_overdue": "الدفعة الشهرية «{name}» ({amount}) لم تُؤكد بعد — موعدها {date}",
+        "cheque_due.issued": "شيك{number} لـ {party} ({amount}) يستحق {date} — تأكد أن الرصيد يكفي في البنك",
+        "cheque_due.received": "شيك{number} من {party} ({amount}) يستحق {date} — أودِعه في البنك",
+        "cheque_overdue.issued": "شيك{number} لـ {party} ({amount}) استحق {date} — هل صُرف؟ سجّل حالته",
+        "cheque_overdue.received": "شيك{number} من {party} ({amount}) استحق {date} ولم يُسجل تحصيله",
+        "installment_overdue.i_owe": "قسط متأخر في «{name}» ({amount}، كان مستحقاً {date})",
+        "installment_overdue.owed_to_me": "تأخر {person} في قسط «{name}» ({amount}، كان مستحقاً {date})",
     },
+}
+
+# Alerts worded by direction, and the direction to assume when an alert has none
+DIRECTIONAL: dict[str, str] = {
+    "debt_due": "i_owe",
+    "debt_overdue": "i_owe",
+    "cheque_due": "issued",
+    "cheque_overdue": "issued",
+    "installment_overdue": "i_owe",
 }
 
 MONTHS: dict[str, list[str]] = {
@@ -116,10 +139,13 @@ def alert_message(alert: dict[str, Any], lang: str, base_currency: str | None) -
     code = str(alert.get("code") or "")
     params: dict[str, Any] = dict(alert.get("params") or {})
     key = code
-    if code in ("debt_due", "debt_overdue"):
+    if code in DIRECTIONAL:
         if code == "debt_due" and params.get("days") == 0:
             key = "debt_today"
-        key = f"{key}.{params.get('direction', 'i_owe')}"
+        key = f"{key}.{params.get('direction') or DIRECTIONAL[code]}"
+    if code in ("cheque_due", "cheque_overdue"):
+        # "Cheque 000240 to …", or "Cheque to …" when it has no number
+        params["number"] = f" {params['number']}" if params.get("number") else ""
     template = TEMPLATES[lang].get(key)
     if template is None:
         return code

@@ -184,6 +184,19 @@ class ActualUIClient:
         """Income and spending for the last few months."""
         return await self.tool("monthly_trend", {"months": months})
 
+    async def tools(self) -> set[str]:
+        """Names of the tools this ActualUI server offers (older servers lack the newer ones)."""
+        data = await self._call("GET", "/api/tools")
+        return {str(t["name"]) for t in data or [] if isinstance(t, dict) and t.get("name")}
+
+    async def installment_plans(self) -> dict[str, Any]:
+        """Installment plans (أقساط) that are not archived, with their schedules."""
+        return await self.tool("list_installment_plans", {})
+
+    async def pending_cheques(self) -> dict[str, Any]:
+        """Cheques (شيكات) written or received that have not cleared yet, with the pending totals."""
+        return await self.tool("list_cheques", {"status": "pending"})
+
     # ------------------------------------------------------------------ plumbing
     async def _call(self, method: str, path: str, *, body: Any = None) -> Any:
         if not self._token:

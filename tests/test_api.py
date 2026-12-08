@@ -72,6 +72,17 @@ async def test_login_and_read(server: tuple[FakeActualUI, TestServer], session: 
     assert len((await client.monthly_trend(6))["months"]) == 6
 
 
+async def test_reads_plans_and_cheques(server: tuple[FakeActualUI, TestServer], session: aiohttp.ClientSession) -> None:
+    fake, srv = server
+    client = ActualUIClient(session, _url(srv), "demo", "demo-password")
+    assert {"list_installment_plans", "list_cheques"} <= await client.tools()
+    plans = await client.installment_plans()
+    assert [p["name"] for p in plans["plans"]] == ["اشتراك الجيم", "سلفة خالد"]
+    fake.cheques["cheques"][0]["status"] = "cleared"
+    cheques = await client.pending_cheques()
+    assert [c["id"] for c in cheques["cheques"]] == [2, 3, 4]
+
+
 async def test_signs_in_on_first_call(server: tuple[FakeActualUI, TestServer], session: aiohttp.ClientSession) -> None:
     fake, srv = server
     client = ActualUIClient(session, _url(srv), "demo", "demo-password")

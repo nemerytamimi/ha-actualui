@@ -26,6 +26,9 @@ FIXTURES = Path(__file__).parent / "fixtures"
 URL = "http://actualui.test:3000"
 UNIQUE_ID = f"{URL}#7"
 
+# tools of an ActualUI server that tracks installment plans and cheques
+TOOLS = ("get_overview", "monthly_trend", "list_installment_plans", "list_cheques")
+
 
 def load_json(name: str) -> Any:
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
@@ -47,6 +50,9 @@ def mock_client() -> Generator[MagicMock]:
     client.budgets = AsyncMock(side_effect=lambda: load_json("budgets.json"))
     client.overview = AsyncMock(side_effect=lambda *a, **k: load_json("overview.json"))
     client.monthly_trend = AsyncMock(side_effect=lambda *a, **k: load_json("trend.json"))
+    client.tools = AsyncMock(return_value=set(TOOLS))
+    client.installment_plans = AsyncMock(side_effect=lambda *a, **k: load_json("installment_plans.json"))
+    client.pending_cheques = AsyncMock(side_effect=lambda *a, **k: load_json("cheques.json"))
     client.select_budget = AsyncMock(side_effect=lambda *a, **k: load_json("status.json"))
     client.sync = AsyncMock(return_value={})
     client.logout = AsyncMock()
