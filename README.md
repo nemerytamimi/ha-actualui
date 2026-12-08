@@ -2,7 +2,7 @@
 
 A Home Assistant integration for [ActualUI](https://github.com/NemerYTamimi/ActualUI) (مصروفي), the Arabic-first finance app that runs in front of Actual Budget.
 
-You sign in with your ActualUI username and password and pick one of your budgets. Home Assistant then shows what the ActualUI dashboard shows: net worth, this month's income and spending, what's left of the salary, upcoming payments, the envelope budget, savings goals, debts, accounts and alerts.
+You sign in with your ActualUI username and password and pick one of your budgets. Home Assistant then shows what the ActualUI dashboard shows: net worth, this month's income and spending, what's left of the salary, upcoming payments, the envelope budget, savings goals, debts, installment plans, cheques, accounts and alerts.
 
 ## What you get
 
@@ -28,15 +28,32 @@ Each budget becomes one device. Money is in the budget's base currency (for exam
 | Still due this month, Expected income | |
 | Average living costs | Average of the previous months; the monthly trend is in the `months` attribute |
 | Salary | `received`, `late`, `pending` or `not_configured`, with amount, date and account |
-| Payments due, Next payment due | Monthly payments, جمعية installments and debts due this month |
+| Payments due, Next payment due | Monthly payments, جمعية installments, debts, installments and cheques due this month. Money coming to you (a جمعية payout, an installment owed to you, a cheque you received) is listed with `incoming: true` and isn't counted |
 | Alerts | The dashboard alerts, written out in English or Arabic (follows Home Assistant's language) |
 | Top spending category | Spending by category is in the attributes |
+
+**Installment plans and cheques (أقساط وشيكات)**
+
+These need an ActualUI version that has installment plans and cheques. With an older one they don't appear, and they show up by themselves within an hour of updating ActualUI.
+
+| Entity | Notes |
+|---|---|
+| Installments I owe, Installments owed to me | What's left to pay or to collect across all plans. The plans are in the `plans` attribute; `due_this_month` is what you owe this month |
+| Next installment due | The earliest unpaid installment of any plan, with the plan, amount and whether a cheque covers it |
+| Cheques to clear | Cheques you wrote that haven't cleared yet. The list is in the `cheques` attribute |
+| Cheques to collect | Cheques you received that you haven't collected yet |
+| Next cheque due | The earliest pending cheque, either direction |
+| Cheque due soon (binary) | On when a pending cheque is due within 3 days or is past due, so you can check the bank balance or deposit it |
+| Overdue installments (binary) | On when any plan has an overdue installment |
+| Installments … | One sensor per plan: what's left, in the plan's currency, with the whole schedule in the `installments` attribute |
+
+The net worth sensor also gets `assets_cheques_to_collect` and `liabilities_cheques_to_clear`.
 
 **Budget**: To budget, Budgeted this month, Spent from budget, Budget remaining, Overspent categories, and one "Budget left …" sensor per category that has an amount budgeted.
 
 **Per item**: one sensor per account (balance in the account's own currency), per savings goal (progress in %), and per debt (above zero they owe you, below zero you owe them). New ones are added automatically.
 
-**Binary sensors**: Salary received, Salary late, Overdue payments, Over budget, Needs attention (any warning alert).
+**Binary sensors**: Salary received, Salary late, Overdue payments, Over budget, Needs attention (any warning alert), and the cheque and installment ones above.
 
 **Other**: USD exchange rate, Last sync (diagnostic), and a **Sync with Actual** button.
 
@@ -120,6 +137,28 @@ automation:
             {{ state_attr('binary_sensor.my_budget_salary_received', 'currency') }}
 ```
 
+Remind me the day before a cheque I wrote is due:
+
+```yaml
+automation:
+  - alias: Cheque due tomorrow
+    triggers:
+      - trigger: time
+        at: "09:00:00"
+    conditions:
+      - condition: template
+        value_template: >
+          {{ state_attr('sensor.my_budget_cheques_to_clear', 'cheques')
+             | selectattr('days_to_due', 'eq', 1) | list | count > 0 }}
+    actions:
+      - action: notify.notify
+        data:
+          message: >
+            {% for c in state_attr('sensor.my_budget_cheques_to_clear', 'cheques') if c.days_to_due == 1 %}
+            Cheque {{ c.number }} to {{ c.party }} for {{ c.amount }} {{ c.currency }} is due tomorrow.
+            {% endfor %}
+```
+
 Read out the alerts:
 
 ```yaml
@@ -135,8 +174,9 @@ The integration uses the same REST API as the ActualUI web app:
 - `POST /api/auth/login` signs in. The session cookie is kept in Home Assistant's storage, so a restart doesn't add a new "signed-in device"; it signs in again by itself when the session expires. Removing the integration signs the session out.
 - `GET /api/status` and `GET /api/setup/budgets` check the connection and list budgets; `POST /api/setup/budget/select` opens the chosen budget.
 - `POST /api/tool/get_overview` (the dashboard data) and `POST /api/tool/monthly_trend` on every update.
+- `POST /api/tool/list_installment_plans` and `POST /api/tool/list_cheques` (pending cheques) on every update, when the server has them. `GET /api/tools` tells whether it does; that's checked once an hour. If only these fail, their sensors keep the last values and the rest still updates.
 
-Diagnostics leave out the password, username, address, people's names, phone numbers and notes.
+Diagnostics leave out the password, username, address, people's names, phone numbers, notes, cheque numbers and plan names.
 
 ## Development
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import dataclass, field
-from datetime import timedelta
+from datetime import datetime, timedelta
 import logging
 from typing import Any
 
@@ -15,11 +15,13 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .api import (
     ActualUIAuthError,
     ActualUIBudgetError,
     ActualUIClient,
+    ActualUIConnectionError,
     ActualUIError,
 )
 from .const import (
@@ -39,6 +41,19 @@ _LOGGER = logging.getLogger(__name__)
 
 type ActualUIConfigEntry = ConfigEntry[ActualUIRuntimeData]
 
+# Installment plans and cheques came in a later ActualUI version; older servers don't have these tools.
+CREDIT_TOOLS = ("list_installment_plans", "list_cheques")
+# How often to look again whether the server has them (e.g. after ActualUI is updated).
+TOOLS_RECHECK = timedelta(hours=1)
+
+
+@dataclass(slots=True)
+class ActualUICredit:
+    """Installment plans and pending cheques, as returned by ActualUI."""
+
+    plans: dict[str, Any]
+    cheques: dict[str, Any]
+
 
 @dataclass(slots=True)
 class ActualUIData:
@@ -51,9 +66,19 @@ class ActualUIData:
     goals: dict[str, dict[str, Any]] = field(default_factory=dict)
     debts: dict[str, dict[str, Any]] = field(default_factory=dict)
     budget_categories: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # None when the ActualUI server has no installment plans and cheques (an older version)
+    credit: ActualUICredit | None = None
+    plans: dict[str, dict[str, Any]] = field(default_factory=dict)
+    cheques: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     @classmethod
-    def build(cls, status: dict[str, Any], overview: dict[str, Any], trend: dict[str, Any] | None) -> ActualUIData:
+    def build(
+        cls,
+        status: dict[str, Any],
+        overview: dict[str, Any],
+        trend: dict[str, Any] | None,
+        credit: ActualUICredit | None = None,
+    ) -> ActualUIData:
         budget = overview.get("budget") or {}
         return cls(
             status=status,
@@ -67,7 +92,23 @@ class ActualUIData:
             },
             debts={str(d["id"]): d for d in overview.get("debts") or [] if d.get("id") is not None},
             budget_categories={str(c["categoryId"]): c for c in budget.get("categories") or [] if c.get("categoryId")},
+            credit=credit,
+            plans={
+                str(p["id"]): p
+                for p in (credit.plans.get("plans") if credit else None) or []
+                if p.get("id") is not None and not p.get("archived")
+            },
+            cheques={
+                str(c["id"]): c
+                for c in (credit.cheques.get("cheques") if credit else None) or []
+                if c.get("id") is not None and c.get("status") == "pending"
+            },
         )
+
+    @property
+    def has_credit(self) -> bool:
+        """The server tracks installment plans and cheques."""
+        return self.credit is not None
 
     @property
     def connection(self) -> dict[str, Any]:
@@ -113,6 +154,8 @@ class ActualUICoordinator(DataUpdateCoordinator[ActualUIData]):
         self.client = client
         self._token_store = token_store
         self._saved_token = client.token
+        self._credit_supported: bool | None = None
+        self._tools_checked_at: datetime | None = None
 
     @property
     def budget_id(self) -> str:
@@ -133,6 +176,7 @@ class ActualUICoordinator(DataUpdateCoordinator[ActualUIData]):
                 self.client.overview(),
                 self.client.monthly_trend(int(self.config_entry.options.get(CONF_TREND_MONTHS, DEFAULT_TREND_MONTHS))),
             )
+            credit = await self._fetch_credit()
         except ActualUIAuthError as err:
             raise ConfigEntryAuthFailed(f"ActualUI rejected the sign-in: {err}") from err
         except ActualUIBudgetError as err:
@@ -143,7 +187,45 @@ class ActualUICoordinator(DataUpdateCoordinator[ActualUIData]):
             raise UpdateFailed(f"Error talking to ActualUI: {err}") from err
         finally:
             await self._save_token()
-        return ActualUIData.build(status, overview, trend)
+        return ActualUIData.build(status, overview, trend, credit)
+
+    async def _fetch_credit(self) -> ActualUICredit | None:
+        """Installment plans and pending cheques, when the server has them.
+
+        A failure here keeps the last values instead of failing the whole update,
+        unless ActualUI can't be reached or the sign-in is rejected.
+        """
+        if not await self._credit_available():
+            return None
+        try:
+            plans, cheques = await asyncio.gather(self.client.installment_plans(), self.client.pending_cheques())
+        except (ActualUIAuthError, ActualUIConnectionError, ActualUIBudgetError):
+            raise
+        except ActualUIError as err:
+            _LOGGER.warning("Could not read installment plans and cheques from ActualUI: %s", err)
+            return self.data.credit if self.data else None
+        return ActualUICredit(plans=plans or {}, cheques=cheques or {})
+
+    async def _credit_available(self) -> bool:
+        now = dt_util.utcnow()
+        if self._tools_checked_at is not None and now - self._tools_checked_at < TOOLS_RECHECK:
+            return bool(self._credit_supported)
+        try:
+            names = await self.client.tools()
+        except (ActualUIAuthError, ActualUIConnectionError):
+            raise
+        except ActualUIError as err:
+            _LOGGER.debug("Could not list ActualUI's tools: %s", err)
+        else:
+            supported = all(name in names for name in CREDIT_TOOLS)
+            if supported != self._credit_supported:
+                _LOGGER.info(
+                    "This ActualUI server %s installment plans and cheques",
+                    "tracks" if supported else "does not track (update ActualUI to get them)",
+                )
+            self._credit_supported = supported
+        self._tools_checked_at = now
+        return bool(self._credit_supported)
 
     async def _ensure_budget_open(self) -> dict[str, Any]:
         """Make sure ActualUI has this entry's budget open before reading it.

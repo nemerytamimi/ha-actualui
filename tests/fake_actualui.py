@@ -36,6 +36,8 @@ class FakeActualUI:
         self.budgets = load("budgets.json")
         self.overview = load("overview.json")
         self.trend = load("trend.json")
+        self.plans = load("installment_plans.json")
+        self.cheques = load("cheques.json")
         self.open_budget: str | None = self.status["connection"]["budgetSyncId"]
         self.calls: list[str] = []
         self.login_count = 0
@@ -48,6 +50,7 @@ class FakeActualUI:
         r.add_get("/api/setup/budgets", self.get_budgets)
         r.add_post("/api/setup/budget/select", self.select)
         r.add_post("/api/setup/sync", self.sync)
+        r.add_get("/api/tools", self.list_tools)
         r.add_post("/api/tool/{name}", self.tool)
 
     # -- helpers
@@ -124,6 +127,13 @@ class FakeActualUI:
             return denied
         return web.json_response(self.status["connection"])
 
+    async def list_tools(self, request: web.Request) -> web.Response:
+        self.calls.append("tools")
+        if denied := await self._guard(request):
+            return denied
+        names = ["get_overview", "monthly_trend", "list_installment_plans", "list_cheques"]
+        return web.json_response([{"name": n, "title": n, "readOnly": True} for n in names])
+
     async def tool(self, request: web.Request) -> web.Response:
         name = request.match_info["name"]
         self.calls.append(f"tool:{name}")
@@ -135,6 +145,16 @@ class FakeActualUI:
             return web.json_response(data)
         if name == "monthly_trend":
             return web.json_response(self.trend)
+        if name == "list_installment_plans":
+            data = copy.deepcopy(self.plans)
+            data["plans"] = [p for p in data["plans"] if not p["archived"]]
+            return web.json_response(data)
+        if name == "list_cheques":
+            body = await request.json()
+            data = copy.deepcopy(self.cheques)
+            status = body.get("status") or "all"
+            data["cheques"] = [c for c in data["cheques"] if status == "all" or c["status"] == status]
+            return web.json_response(data)
         return self.error(404, "not_found", f"unknown tool {name}")
 
 

@@ -92,7 +92,9 @@
       "salary_late": { "name": "Salary late" },
       "overdue_payments": { "name": "Overdue payments" },
       "over_budget": { "name": "Over budget" },
-      "needs_attention": { "name": "Needs attention" }
+      "needs_attention": { "name": "Needs attention" },
+      "cheque_due_soon": { "name": "Cheque due soon" },
+      "overdue_installments": { "name": "Overdue installments" }
     },
     "button": {
       "sync": { "name": "Sync with Actual" }
@@ -142,10 +144,17 @@
       "top_spending_category": { "name": "Top spending category" },
       "usd_rate": { "name": "USD exchange rate" },
       "last_sync": { "name": "Last sync" },
+      "installments_i_owe": { "name": "Installments I owe" },
+      "installments_owed_to_me": { "name": "Installments owed to me" },
+      "next_installment": { "name": "Next installment due" },
+      "cheques_to_clear": { "name": "Cheques to clear" },
+      "cheques_to_collect": { "name": "Cheques to collect" },
+      "next_cheque": { "name": "Next cheque due" },
       "account": { "name": "{name}" },
       "goal": { "name": "Goal {name}" },
       "debt": { "name": "Debt {name}" },
-      "budget_category": { "name": "Budget left {name}" }
+      "budget_category": { "name": "Budget left {name}" },
+      "installment_plan": { "name": "Installments {name}" }
     }
   }
 }

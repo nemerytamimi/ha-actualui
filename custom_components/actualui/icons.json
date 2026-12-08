@@ -5,7 +5,9 @@
       "salary_late": { "default": "mdi:cash-clock" },
       "overdue_payments": { "default": "mdi:calendar-alert" },
       "over_budget": { "default": "mdi:wallet-outline" },
-      "needs_attention": { "default": "mdi:bell-alert" }
+      "needs_attention": { "default": "mdi:bell-alert" },
+      "cheque_due_soon": { "default": "mdi:checkbook", "state": { "on": "mdi:checkbook-arrow-right" } },
+      "overdue_installments": { "default": "mdi:calendar-alert" }
     },
     "button": {
       "sync": { "default": "mdi:cloud-sync" }
@@ -54,9 +56,16 @@
       "top_spending_category": { "default": "mdi:chart-pie" },
       "usd_rate": { "default": "mdi:currency-usd" },
       "last_sync": { "default": "mdi:cloud-check" },
+      "installments_i_owe": { "default": "mdi:calendar-clock" },
+      "installments_owed_to_me": { "default": "mdi:calendar-clock-outline" },
+      "next_installment": { "default": "mdi:calendar-arrow-right" },
+      "cheques_to_clear": { "default": "mdi:checkbook-arrow-right" },
+      "cheques_to_collect": { "default": "mdi:checkbook-arrow-left" },
+      "next_cheque": { "default": "mdi:checkbook" },
       "goal": { "default": "mdi:target" },
       "debt": { "default": "mdi:account-cash" },
-      "budget_category": { "default": "mdi:tag-outline" }
+      "budget_category": { "default": "mdi:tag-outline" },
+      "installment_plan": { "default": "mdi:calendar-sync" }
     }
   }
 }
